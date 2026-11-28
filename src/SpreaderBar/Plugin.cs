@@ -17,12 +17,12 @@ namespace SpreaderBar
     public enum BarMode { LegsApart, SpreadLegWalk }
 
     [BepInPlugin(PluginGuid, PluginName, PluginVersion)]
-    [BepInDependency(Hub.Guid, "^2.0.0")] // RestraintHub 2: the panel (U), PutOn / TakeOff, mission settings
+    [BepInDependency(Hub.Guid, "^2.5.0")] // RestraintHub 2.5 (shipped with FMF): FMF's screen (U), PutOn / TakeOff, mission settings
     public sealed class Plugin : BasePlugin
     {
         public const string PluginGuid = "FlanderDev.SFM.SpreaderBar";
         public const string PluginName = "SpreaderBar";
-        public const string PluginVersion = "2.0.0";
+        public const string PluginVersion = "3.0.0";
         private const string ModelResource = "SpreaderBar.assets.spreaderbar.sbm";
 
         internal static ManualLogSource Logger;
@@ -38,7 +38,7 @@ namespace SpreaderBar
         {
             Logger = Log;
             DebugDisable = Config.Bind("Debug", "Disable", 0, "Diagnostics: switch parts off to find a conflict. Bitmask: 128 the whole controller, 256 leg spreading (live), 512 slower walking (live). (1, 4, 8: hooks now in RestraintHub; 16, 32: save and load go through RestraintHub since 0.8.2.)");
-            RingLabel = Config.Bind("General", "RingLabel", "Spreader Bar", "Name in the restraint panel.");
+            RingLabel = Config.Bind("General", "RingLabel", "Spreader Bar", "Name on FMF's Restraints / Placed tab.");
             Mode = Config.Bind("General", "Mode", BarMode.LegsApart,
                 "LegsApart: the bar only holds the ankles apart, on top of any animation or pose. " +
                 "SpreadLegWalk: the player is also held in the Spread-Leg Walk pose (other actions still work, the pose returns after).");

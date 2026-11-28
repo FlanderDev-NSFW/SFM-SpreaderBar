@@ -142,6 +142,7 @@ the motion and checks it reproduces the rig. In game:
   size (`ClearanceCm` -0.3, control) it presses into the back of the heel.
 - L3 1.1.0 (2026-11-02, with RestraintHub 1.1.0 and the test missions - details in RestraintHub's `docs/RestraintHub.md`, L3 1.1.0): `PutOn` / `TakeOff` for missions and the escape key; a player's bar taken over by a mission; setting `width` 40 cm from a mission, not stored in the config, back to the player's width when the bar came off; the lock saved and loaded.
 - L3 2.0.0 (2026-11-07, RestraintHub 2.0.0): ported to the hub's 2.0 API (`Wearable`; no ring entry, number keys or shortcut save key; the hub shows `PutOn`'s reason). In game: listed in the panel (`U`), put on from it ("put on: SpreaderBar"), worn with the yoke, saved and loaded locked; the 0.1.0 save repair now runs from its own load hook.
+- L3 3.0.0 (2026-11-28, FMF 0.1.0 with RestraintHub 2.5.0; second copy): needs RestraintHub `^2.5.0` - the hub FMF ships - so the major version; the README points to FMF's screen (U: Restraints / Placed tab) instead of the retired panel, the requirement is FMF, the config's `RingLabel` text names FMF's tab; CI takes the hub from FMF's release (`build/ci.py deps`). Built and tests green; deployed with the other eight restraint mods: "Loading [SpreaderBar 3.0.0]", registered, on the Restraints tab ("Ready to equip"). Negative control: with the standalone RestraintHub 2.3.2 instead of FMF, BepInEx refused it: "missing dependencies: FlanderDev.SFM.RestraintHub (^2.5.0)".
 
 ## Known limits
 
