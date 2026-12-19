@@ -17,7 +17,7 @@ namespace SpreaderBar
     public enum BarMode { LegsApart, SpreadLegWalk }
 
     [BepInPlugin(PluginGuid, PluginName, PluginVersion)]
-    [BepInDependency(Hub.Guid, "^2.5.0")] // RestraintHub 2.5 (shipped with FMF): FMF's screen (U), PutOn / TakeOff, mission settings
+    [BepInDependency(Hub.Guid, "^2.7.0")] // RestraintHub 2.7 (shipped with FMF; link connectors came in 2.7): FMF's screen (U), PutOn / TakeOff, mission settings
     public sealed class Plugin : BasePlugin
     {
         public const string PluginGuid = "FlanderDev.SFM.SpreaderBar";
@@ -98,6 +98,12 @@ namespace SpreaderBar
                 OnSave = Patches.Save,
                 OnLoad = Patches.Load,
                 OnNewGame = () => BarController.Instance?.OnNewGame(),
+                // RestraintHub 2.7: where FMF's links hook to it (measured on her 2026-12-19; Bone = the model part).
+                Connectors = new[]
+                {
+                    new Connector { Id = "left", Label = () => "Spreader bar (left ankle)", Bone = () => LinkPart("/SpreaderBar/CuffL/Jaw"), Capacity = 2 },
+                    new Connector { Id = "right", Label = () => "Spreader bar (right ankle)", Bone = () => LinkPart("/SpreaderBar/CuffR/Jaw"), Capacity = 2 },
+                },
                 Holds = BodyParts.Legs,
                 IsWorn = () => BarController.Instance != null && BarController.Instance.Machine.Worn,
                 // No running; the rest (yielding the forced pose to actions, no running in it) is BarController.OnInput.
@@ -134,6 +140,20 @@ namespace SpreaderBar
             BarController.ShortestHoleMin = BarFit.FitFor(model, BarController.TubeOriginals, 0f).Min; // refitted for the width below
             BarController.FitModel(model, WidthCm.Value);
             return model;
+        }
+
+        // --- links (RestraintHub 2.7): points FMF's chains, ropes and leashes hook to while it is worn ----------------------------
+        private static readonly System.Collections.Generic.Dictionary<string, UnityEngine.Transform> _linkParts =
+            new System.Collections.Generic.Dictionary<string, UnityEngine.Transform>();
+
+        /// <summary>A part of the model by its path (found once, again after a rebuild); null while it is not there.</summary>
+        private static UnityEngine.Transform LinkPart(string path)
+        {
+            if (_linkParts.TryGetValue(path, out var t) && t != null) return t;
+            var go = UnityEngine.GameObject.Find(path);
+            t = go == null ? null : go.transform;
+            _linkParts[path] = t;
+            return t;
         }
     }
 }

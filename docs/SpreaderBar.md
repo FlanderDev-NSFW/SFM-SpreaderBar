@@ -157,3 +157,8 @@ the motion and checks it reproduces the rig. In game:
 
 - Before 0.7.0 the bar added its own ring entry (index 31, after the game's) and handled + / - and F itself; with the yoke on too,
   one press changed both widths and one F hold freed both. The hub now does the ring and routes the keys to the selected restraint.
+
+## Links (RestraintHub 2.7, 2026-12-19, L3)
+`Wearable.Connectors` (in `Plugin.cs`): both ankle cuffs - FMF's links hook there while it is worn. Each point is a part of the model (or her
+bone), found by path once and again after a rebuild; positions measured on her through FMF (`LinkDebug.Parts`). Checked in FMF's
+dev copy: the points listed while worn and gone when taken off (FMF unhooks a link whose end is gone after 1 s).

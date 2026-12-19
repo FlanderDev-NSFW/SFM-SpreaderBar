@@ -8,7 +8,7 @@ Model: ["Rigged Spreader bar"](https://smutba.se/project/1144cf06-d54c-41d5-ae4f
 ## Requirements
 - Secret Flasher Manaka (tested with v1.1.3)
 - BepInEx 6 for IL2CPP (tested with build 738)
-- **FMF 1.0.0** or newer - it brings RestraintHub 2.5, which this version needs (a standalone RestraintHub 2.4 or older is not enough)
+- **FMF 1.0.0** or newer - it brings RestraintHub 2.7, which this version needs (a standalone RestraintHub 2.4 or older is not enough)
 
 ## Install
 Extract the zip into the game folder (the folder with `SecretFlasherManaka.exe`). You get `BepInEx/plugins/SpreaderBar/`.
@@ -26,6 +26,9 @@ She can still walk, crouch and crawl, but not run. The narrower the bar, the slo
 fixed size; `Model.FitCuffs = true` sizes them to her ankles instead.
 
 Missions (Custom Missions v2) can put it on and lock it through FMF's restraint functions: `RtHub_Apply("SpreaderBar")`, setting `width` (cm) - see [Missions.md](https://github.com/FlanderDev-NSFW/SFM-RestraintHub/blob/main/docs/Missions.md).
+
+**Links:** while it is on, FMF's Links tab (and its aiming mode) offers both ankle cuffs as connection points - hook a chain, rope or
+leash from there to a floor ring, a post, a wall eye or a pole, and she can't walk further than the link is long.
 
 ## Settings
 `BepInEx/config/FlanderDev.SFM.SpreaderBar.cfg` (created on the first start). Most useful:
@@ -48,7 +51,7 @@ Single-player / offline only. Code: MIT licence (`LICENSE.txt`). Model: ["Rigged
 ## Building from source
 - .NET SDK 8, and a copy of the game with BepInEx 6 IL2CPP started once: copy `Directory.Build.local.props.example` to
   `Directory.Build.local.props` and set `GameDir`. Then `dotnet build src/SpreaderBar/SpreaderBar.csproj -c Release`.
-- It compiles against RestraintHub's API (2.5, shipped with [FMF](https://github.com/FlanderDev-NSFW/SFM-FMF)): `lib/RestraintHub/RestraintHub.dll` (`build/ci.py deps` fetches it), or the one FMF installed in the game.
+- It compiles against RestraintHub's API (2.7, shipped with [FMF](https://github.com/FlanderDev-NSFW/SFM-FMF)): `lib/RestraintHub/RestraintHub.dll` (`build/ci.py deps` fetches it), or the one FMF installed in the game.
 - The source of the mod is `src/SpreaderBar` and its tests (`tests/`); `lib/SfmKit` is a copy of the shared [SfmKit](https://github.com/FlanderDev-NSFW/SfmKit)
   library; `docs/` holds the developer notes.
 - Every push to `main` builds, tests and releases it (`.github/workflows/release.yml`, `build/ci.py`).
