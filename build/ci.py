@@ -24,7 +24,7 @@ OWNER = "FlanderDev-NSFW"
 GAMEREFS_REPO = OWNER + "/SFM-GameRefs"
 GAMEREFS_TAG = "v1.1.3-be.738"
 HUB_REPO = OWNER + "/SFM-RestraintHub"
-# Since FMF, RestraintHub's API (2.5, same plugin id) ships inside FMF's zip (BepInEx/plugins/RestraintHub); the standalone hub
+# Since FMF, RestraintHub's API (2.5+, same plugin id) ships inside FMF's zip (BepInEx/plugins/RestraintHub); the standalone hub
 # stopped at 2.4. deps takes it from FMF's latest release and falls back to the standalone hub while FMF has none.
 FMF_REPO = OWNER + "/SFM-FMF"
 
@@ -221,7 +221,7 @@ def cmd_release():
         sys.exit("expected one zip in dist/, found %s (run package first)" % zips)
     sha = os.environ.get("GITHUB_SHA") or out(["git", "rev-parse", "HEAD"]).strip()
     subject = out(["git", "log", "-1", "--format=%s", sha]).strip()
-    needs = "FMF 1.0.0 or newer (it brings RestraintHub 2.5), " if uses_hub(mod) else ""
+    needs = "FMF 1.0.0 or newer (it brings RestraintHub 2.7), " if uses_hub(mod) else ""
     notes = (("Development build of %s (not the released version)." % ver if pre else "%s %s." % (mod, ver))
              + "\n\nCommit %s: %s\n\nInstall: unpack the zip in the game folder (the one with SecretFlasherManaka.exe). "
                "Needs BepInEx 6 IL2CPP, %sSecret Flasher Manaka v1.1.3. Single-player / offline only." % (sha[:7], subject, needs))
